@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Migrations (keep structure, ignore auto-generated)
+migrations/versions/*.pyc

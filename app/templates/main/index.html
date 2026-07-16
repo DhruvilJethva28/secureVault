@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}SecureVault — Secure Notes Application{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero animate-in">
+        <h1>
+            Your Notes,<br>
+            <span class="gradient-text">Securely Stored</span>
+        </h1>
+        <p class="subtitle">
+            SecureVault is a production-grade web application demonstrating
+            <strong>authentication</strong>, <strong>authorization</strong>, <strong>JWT tokens</strong>,
+            <strong>OAuth integration</strong>, and <strong>OWASP Top 10</strong> security best practices.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg" id="hero-register">
+                🚀 Get Started
+            </a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline btn-lg" id="hero-login">
+                Sign In
+            </a>
+        </div>
+    </section>
+
+    <!-- Security Features -->
+    <section class="features-grid">
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(220, 90%, 56%, 0.15);">🔐</div>
+            <h3>Bcrypt Password Hashing</h3>
+            <p>Passwords are never stored in plaintext. We use bcrypt with automatic salting for industry-standard security.</p>
+        </div>
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(265, 85%, 60%, 0.15);">🎟️</div>
+            <h3>JWT Authentication</h3>
+            <p>Short-lived access tokens with refresh capability. Tokens include role claims and support revocation via blocklist.</p>
+        </div>
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(160, 70%, 45%, 0.15);">🛡️</div>
+            <h3>CSRF Protection</h3>
+            <p>Every form includes CSRF tokens. State-changing requests are validated to prevent cross-site request forgery.</p>
+        </div>
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(40, 95%, 55%, 0.15);">💉</div>
+            <h3>SQL Injection Prevention</h3>
+            <p>SQLAlchemy ORM with parameterized queries ensures all database operations are injection-proof.</p>
+        </div>
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(0, 75%, 55%, 0.15);">🚦</div>
+            <h3>Rate Limiting</h3>
+            <p>Login and registration endpoints are rate-limited to prevent brute-force and credential stuffing attacks.</p>
+        </div>
+        <div class="feature-card animate-in">
+            <div class="feature-icon" style="background: hsla(180, 60%, 40%, 0.15);">📋</div>
+            <h3>Security Audit Logging</h3>
+            <p>All authentication events, permission denials, and data changes are recorded in a structured audit trail.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}

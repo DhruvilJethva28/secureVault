@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} — SecureVault{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="note-detail animate-in">
+        <div class="card">
+            <div class="note-header">
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-ghost btn-sm" style="margin-bottom: 1rem;">
+                    ← Back to Dashboard
+                </a>
+                <h1>{{ note.title }}</h1>
+                <div class="note-meta" style="border: none; padding: 0; margin-top: 0.5rem;">
+                    <span class="text-muted">Created {{ note.created_at.strftime('%B %d, %Y at %H:%M UTC') }}</span>
+                    {% if note.updated_at and note.updated_at != note.created_at %}
+                        <span class="text-muted">· Updated {{ note.updated_at.strftime('%B %d, %Y at %H:%M UTC') }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="note-body">{{ note.content }}</div>
+
+            <div class="note-actions">
+                <a href="{{ url_for('main.edit_note', note_id=note.id) }}" class="btn btn-primary" id="btn-edit-note">
+                    ✏️ Edit
+                </a>
+                <button class="btn btn-danger" 
+                        data-delete-note="{{ note.id }}" 
+                        data-note-title="{{ note.title }}"
+                        id="btn-delete-note">
+                    🗑️ Delete
+                </button>
+            </div>
+
+            <!-- Hidden delete form (CSRF-protected, POST only) -->
+            <form id="delete-form-{{ note.id }}" 
+                  method="POST" 
+                  action="{{ url_for('main.delete_note', note_id=note.id) }}" 
+                  style="display: none;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

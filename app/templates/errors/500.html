@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}500 Server Error — SecureVault{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-code">500</div>
+    <h2>Internal Server Error</h2>
+    <p>Something went wrong on our end. Our team has been notified. Please try again later.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary">← Go Home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SecureVault{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div class="dashboard-header animate-in">
+        <h1>👋 Hello, <span>{{ current_user.username }}</span></h1>
+        <a href="{{ url_for('main.create_note') }}" class="btn btn-primary" id="btn-new-note">
+            ✏️ New Note
+        </a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card animate-in">
+            <div class="stat-icon blue">📝</div>
+            <div>
+                <div class="stat-value">{{ notes|length }}</div>
+                <div class="stat-label">Total Notes</div>
+            </div>
+        </div>
+        <div class="stat-card animate-in">
+            <div class="stat-icon emerald">🔒</div>
+            <div>
+                <div class="stat-value">{{ current_user.role|title }}</div>
+                <div class="stat-label">Access Level</div>
+            </div>
+        </div>
+        <div class="stat-card animate-in">
+            <div class="stat-icon purple">🛡️</div>
+            <div>
+                <div class="stat-value">Protected</div>
+                <div class="stat-label">Security Status</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Grid -->
+    {% if notes %}
+        <div class="notes-grid">
+            {% for note in notes %}
+                <a href="{{ url_for('main.view_note', note_id=note.id) }}" class="note-card animate-in" id="note-{{ note.id }}">
+                    <h3>{{ note.title }}</h3>
+                    <p>{{ note.content[:150] }}{% if note.content|length > 150 %}...{% endif %}</p>
+                    <div class="note-meta">
+                        <span>{{ note.created_at.strftime('%b %d, %Y') }}</span>
+                        <span class="security-badge role-user">🔒 Private</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state animate-in">
+            <div class="icon">📝</div>
+            <h3>No notes yet</h3>
+            <p>Create your first secure note to get started.</p>
+            <a href="{{ url_for('main.create_note') }}" class="btn btn-primary" id="btn-empty-new-note">
+                ✏️ Create Note
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

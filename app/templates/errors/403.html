@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 Forbidden — SecureVault{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-code">403</div>
+    <h2>Access Denied</h2>
+    <p>{{ message|default("You don't have permission to access this resource. This incident has been logged.") }}</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary">← Go Home</a>
+</div>
+{% endblock %}

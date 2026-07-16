@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Profile — SecureVault{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-card card animate-in">
+        <!-- Avatar -->
+        <div class="profile-avatar">
+            {{ user.username[0]|upper }}
+        </div>
+
+        <h1 class="text-center" style="font-size: 1.5rem; margin-bottom: 0.5rem;">{{ user.username }}</h1>
+        <p class="text-center text-muted mb-lg">
+            <span class="security-badge role-{{ user.role }}">{{ user.role }}</span>
+        </p>
+
+        <!-- Profile Information -->
+        <div class="profile-info">
+            <div class="profile-row">
+                <span class="label">Email</span>
+                <span class="value">{{ user.email }}</span>
+            </div>
+            <div class="profile-row">
+                <span class="label">Role</span>
+                <span class="value">{{ user.role|title }}</span>
+            </div>
+            <div class="profile-row">
+                <span class="label">Auth Method</span>
+                <span class="value">{{ user.oauth_provider|default('Email & Password', true)|title }}</span>
+            </div>
+            <div class="profile-row">
+                <span class="label">Member Since</span>
+                <span class="value">{{ user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+            <div class="profile-row">
+                <span class="label">Last Login</span>
+                <span class="value">{{ user.last_login.strftime('%B %d, %Y at %H:%M UTC') if user.last_login else 'Never' }}</span>
+            </div>
+            <div class="profile-row">
+                <span class="label">Total Notes</span>
+                <span class="value">{{ user.notes.count() }}</span>
+            </div>
+        </div>
+
+        <!-- Security Info -->
+        <div style="margin-top: 2rem; padding: 1rem; background: hsla(220, 90%, 56%, 0.05); border-radius: 12px; border: 1px solid hsla(220, 90%, 56%, 0.1);">
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+                🔒 <strong>Security:</strong> Your password is hashed with <strong>bcrypt</strong>. 
+                Sessions are protected with <strong>CSRF tokens</strong> and <strong>HttpOnly cookies</strong>.
+                Failed login attempts are monitored with <strong>account lockout</strong> after 5 failures.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
